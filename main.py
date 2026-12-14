@@ -23,6 +23,12 @@ def validate(text):
         raise ValueError("entry must not be only whitespace")
     if "\n" in text.rstrip("\n"):
         raise ValueError("entry must be a single line")
+    if text.rstrip("\n") != text.rstrip():
+        raise ValueError("entry must not have trailing whitespace")
+    # An excuse a boss can accept needs a concrete recovery time;
+    # guard it so the line never degrades into a bare apology.
+    if "at 3" not in text:
+        raise ValueError("entry must name when the work will land")
     text.encode("utf-8")
 
 
